@@ -1,0 +1,28 @@
+Phương án B là một Prompt chuẩn chỉnh, xuất sắc áp dụng đầy đủ 5 thành phần cốt lõi của Prompt Engineering để định hướng AI xử lý bài toán refactor phức tạp:
+
+Vai trò (Role): "Hãy đóng vai trò là một Java Senior Developer." – Việc thiết lập vai trò này giúp AI kích hoạt vùng tri thức về Clean Code, Design Patterns và các quy chuẩn viết mã chuyên nghiệp.
+
+Mục tiêu tác vụ (Task): "tái cấu trúc (refactor) logic rẽ nhánh lồng nhau phức tạp của class DiscountService trên thành các câu lệnh điều kiện bảo vệ (guard clauses / return sớm)." – Xác định mục tiêu cực kỳ rõ ràng, chỉ đích danh kỹ thuật cần áp dụng (Guard Clauses/Return sớm) để giải quyết vấn đề rẽ nhánh phức tạp.
+
+Ngữ cảnh (Context): Gắn liền với đoạn mã nguồn DiscountService lồng nhau sâu (như đề bài cung cấp) cần được làm sạch để phục vụ dự án.
+
+Ràng buộc (Constraint): Thiết lập 3 ranh giới vô cùng nghiêm ngặt:
+
+"Giữ nguyên logic nghiệp vụ tính chiết khấu ban đầu" (tránh lỗi logic).
+
+"Không thay đổi kiểu dữ liệu đầu vào/đầu ra".
+
+"Sử dụng Java 11" (đảm bảo tính tương thích của phiên bản ngôn ngữ).
+
+Định dạng đầu ra (Format): "Trình bày kết quả dưới dạng khối mã nguồn Java hoàn chỉnh kèm giải thích ngắn bằng tiếng Việt." – Giúp người dùng có thể sao chép trực tiếp mã nguồn vào IDE để sử dụng ngay mà không tốn công định dạng lại.
+
+Phân tích lý do loại trừ các phương án còn lại
+Phương án A: "Tái cấu trúc code Java trên để nó đẹp hơn."
+Nhược điểm: Prompt quá chung chung, thiếu toàn bộ các thành phần như Vai trò, Ràng buộc, và Định dạng.
+
+Nguy cơ: Khái niệm "đẹp hơn" mang tính cảm tính. AI có thể tự ý đổi tên hàm, thay đổi logic tính toán, tách hàm con không cần thiết hoặc viết lại bằng một phong cách hoàn toàn xa lạ khiến mã nguồn bị lỗi chạy hoặc sai nghiệp vụ nghiêm trọng so với ban đầu.
+
+Phương án C: "Hãy sửa code Java này, bỏ bớt if-else lồng nhau đi và sử dụng cấu trúc Java Stream API để viết ngắn gọn nhất có thể."
+Nhược điểm: Ép buộc áp dụng sai công nghệ và tư duy xử lý.
+
+Nguy cơ: Java Stream API sinh ra để xử lý và duyệt qua một tập hợp dữ liệu (Collection/Array/List). Logic hiện tại của DiscountService chỉ dựa trên các biến đơn lẻ (type, amount, isHoliday). Việc cố chấp ép AI dùng Stream API cho trường hợp này sẽ tạo ra một đoạn mã rất "gượng ép", cồng kềnh, khó đọc và đi ngược lại hoàn toàn với tiêu chuẩn Clean Code.
